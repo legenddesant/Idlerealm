@@ -15,7 +15,7 @@ class ProductionSettlement{
     /**
      * @return array<int, array{resource_id: int, name: string, amount: float}>
      */
-    public function settle(User $user, int $seconds): array{
+    public function preview(User $user, int $seconds): array{
         if ($seconds <= 0){
             return [];
         }
@@ -34,10 +34,16 @@ class ProductionSettlement{
             $gains[$id]['amount'] = round($gains[$id]['amount'] + $amount, 4);
         }
 
-        foreach ($gains as $gain){
+        return array_values($gains);
+    }
+
+    public function settle(User $user, int $seconds): array{
+        $gains = $this->preview($user, $seconds);
+
+        foreach ($gains as $gain) {
             $this->inventory->credit($user->id, $gain['resource_id'], $gain['amount']);
         }
 
-        return array_values($gains);
+        return $gains;
     }
 }

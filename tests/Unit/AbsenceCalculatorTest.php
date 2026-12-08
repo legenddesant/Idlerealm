@@ -48,3 +48,14 @@ it('ignores a last action that is in the future', function() {
 
     expect($result->awaySeconds)->toBe(0);
 });
+
+it('reports remaining secods unti the cap', function (int $credited, int $expected) {
+    $calculator = new AbsenceCalculator(90, 3600);
+
+    expect($calculator->secondsUntilCap($credited))->toBe($expected);
+})->with([
+    'nothing credited' => [0, 3600],
+    'ten minutes' => [600, 3000],
+    'exactly cap' => [3600, 0],
+    'never negative' => [5000, 0],
+]);

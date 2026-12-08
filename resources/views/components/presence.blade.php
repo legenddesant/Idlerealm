@@ -45,6 +45,8 @@
                     
                     if (! response.ok) throw new Error('heartbeat failed')
 
+                    if (wasActive) window.dispatchEvent(new CustomEvent('presence:settled'))
+
                     const data = await response.json()
                     if (data.show_return_modal) this.modal = data
                 } catch (error) {

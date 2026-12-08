@@ -27,4 +27,8 @@ class AbsenceCalculator {
             capped: $away > $this->cap,
         );
     }
+
+    public function secondsUntilCap(int $creditedSeconds): int{
+        return max(0, $this->cap - $creditedSeconds);
+    }
 }
