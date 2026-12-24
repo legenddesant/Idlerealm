@@ -22,6 +22,6 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        $this->call(ResourceSeeder::class);
+        $this->call(ResourceSeeder::class, ProducerTypeSeeder::class);
     }
 }

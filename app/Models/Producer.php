@@ -11,7 +11,7 @@ class Producer extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'resource_id', 'level', 'production_rate', 'last_collected_at',
+        'user_id', 'resource_id', 'level', 'production_rate', 'last_collected_at', 'producer_type_id',
     ];
 
     protected $casts = [
