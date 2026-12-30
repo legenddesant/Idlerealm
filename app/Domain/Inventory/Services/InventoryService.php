@@ -32,4 +32,17 @@ class InventoryService{
             ->where('resource_id', $resourceId)
             ->value('quantity');
     }
+
+    public function debit(int $userId, int $resourceId, float $amount): bool{
+        if ($amount <= 0) {
+            return false;
+        }
+
+        $affected = Inventory::where('user_id', $userId)
+            ->where('resource_id', $resourceId)
+            ->where('quantity', '>=', $amount)
+            ->decrement('quantity', $amount);
+
+        return $affected > 0;
+    } 
 }
